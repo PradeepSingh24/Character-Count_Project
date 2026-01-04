@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Character Counter</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f6f8;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+
+    .container {
+      background: #fff;
+      padding: 20px;
+      width: 350px;
+      border-radius: 8px;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    }
+
+    textarea {
+      width: 100%;
+      height: 120px;
+      padding: 10px;
+      resize: none;
+      font-size: 14px;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+    }
+
+    .counter {
+      margin-top: 8px;
+      font-size: 14px;
+      color: #333;
+    }
+
+    .warning {
+      margin-top: 5px;
+      color: red;
+      font-size: 13px;
+      display: none;
+    }
+
+    .max-text {
+      font-size: 13px;
+      color: #666;
+      margin-bottom: 5px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <div class="max-text">200 characters max</div>
+
+    <textarea id="message" placeholder="Type your message..."></textarea>
+
+    <div class="counter" id="counter">0 / 200 characters</div>
+    <div class="warning" id="warning">Character limit reached!</div>
+  </div>
+
+  <script>
+    const textarea = document.getElementById("message");
+    const counter = document.getElementById("counter");
+    const warning = document.getElementById("warning");
+
+    const maxLength = 200;
+
+    textarea.addEventListener("input", () => {
+      let currentLength = textarea.value.length;
+
+      if (currentLength > maxLength) {
+        textarea.value = textarea.value.substring(0, maxLength);
+        currentLength = maxLength;
+      }
+
+      counter.textContent = `${currentLength} / ${maxLength} characters`;
+
+      if (currentLength === maxLength) {
+        warning.style.display = "block";
+      } else {
+        warning.style.display = "none";
+      }
+    });
+  </script>
+
+</body>
+</html>
